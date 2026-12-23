@@ -1,0 +1,3 @@
+# Установите дополнительно, если хотите запускать квантованные .gguf модели через llama_cpp:
+# pip install -r requirements-gguf.txt
+llama-cpp-python>=0.3.0

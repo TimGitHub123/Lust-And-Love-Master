@@ -1,0 +1,114 @@
+{
+  "llama_cpp": {
+    "install_dir": "llama-server",
+    "backend": "auto",
+    "release_tag": "latest"
+  },
+  "model": {
+    "hf_repo": "mradermacher/MN-Violet-Lotus-12B-GGUF",
+    "hf_filename": "MN-Violet-Lotus-12B.Q3_K_M.gguf",
+    "url": "",
+    "filename": "",
+    "models_dir": "models",
+    "skip_if_exists": true
+  },
+  "comfyui": {
+    "enabled": true,
+    "install_dir": "comfyui",
+    "repo_url": "https://github.com/comfy-org/comfyui",
+    "skip_if_exists": true
+  },
+  "image_model": {
+    "name": "Qwen-Image 2.1 (No Filter / Heretic)",
+    "skip_if_exists": true,
+    "files": [
+      {
+        "label": "Diffusion model (official int8 convrot)",
+        "hf_repo": "Comfy-Org/Qwen-Image-2.1",
+        "hf_filename": "diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "target_rel": "models/diffusion_models/qwen_image_2.1_int8_convrot.safetensors"
+      },
+      {
+        "label": "VAE (official bf16)",
+        "hf_repo": "Comfy-Org/Qwen-Image-2.1",
+        "hf_filename": "vae/qwen_image_2.1_vae_bf16.safetensors",
+        "target_rel": "models/vae/qwen_image_2.1_vae_bf16.safetensors"
+      },
+      {
+        "label": "Text encoder (Heretic int8 convrot)",
+        "hf_repo": "Nic3301/Qwen-Image-2.1-Text-Encoder-Heretic-int8-convrot",
+        "hf_filename": "qwen3vl_8b_int8_convrot_heretic.safetensors",
+        "target_rel": "models/text_encoders/qwen3vl_8b_int8_convrot_heretic.safetensors"
+      }
+    ]
+  },
+  "video_model": {
+    "enabled": true,
+    "active_preset": "wan22_5b",
+    "skip_if_exists": true,
+    "presets": {
+      "wan22_5b": {
+        "name": "Wan 2.2 TI2V-5B (T2V + I2V) + FastWan LoRA",
+        "files": [
+          {
+            "label": "Diffusion model (Wan 2.2 TI2V-5B fp16)",
+            "hf_repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+            "hf_filename": "split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+            "target_rel": "models/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors"
+          },
+          {
+            "label": "VAE (Wan 2.2)",
+            "hf_repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+            "hf_filename": "split_files/vae/wan2.2_vae.safetensors",
+            "target_rel": "models/vae/wan2.2_vae.safetensors"
+          },
+          {
+            "label": "Text encoder (UMT5-XXL fp8 scaled)",
+            "hf_repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+            "hf_filename": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+            "target_rel": "models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+          },
+          {
+            "label": "Speed-up LoRA (FastWan FullAttn rank128 bf16)",
+            "hf_repo": "Kijai/WanVideo_comfy",
+            "hf_filename": "FastWan/Wan2_2_5B_FastWanFullAttn_lora_rank_128_bf16.safetensors",
+            "target_rel": "models/loras/Wan2_2_5B_FastWanFullAttn_lora_rank_128_bf16.safetensors"
+          }
+        ]
+      },
+      "wan21_1_3b": {
+        "name": "Wan 2.1 1.3B (быстрый) + Self-Forcing DMD LoRA",
+        "files": [
+          {
+            "label": "Diffusion model (Wan 2.1 T2V 1.3B fp16)",
+            "hf_repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+            "hf_filename": "split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors",
+            "target_rel": "models/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors"
+          },
+          {
+            "label": "VAE (Wan 2.1)",
+            "hf_repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+            "hf_filename": "split_files/vae/wan_2.1_vae.safetensors",
+            "target_rel": "models/vae/wan_2.1_vae.safetensors"
+          },
+          {
+            "label": "Text encoder (UMT5-XXL fp8 scaled)",
+            "hf_repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+            "hf_filename": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+            "target_rel": "models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+          },
+          {
+            "label": "Speed-up LoRA (Self-Forcing DMD 1.3B rank32 fp16)",
+            "hf_repo": "Kijai/WanVideo_comfy",
+            "hf_filename": "LoRAs/Wan2_1_self_forcing_1_3B/Wan2_1_self_forcing_dmd_1_3B_lora_rank_32_fp16.safetensors",
+            "target_rel": "models/loras/Wan2_1_self_forcing_dmd_1_3B_lora_rank_32_fp16.safetensors"
+          }
+        ]
+      }
+    }
+  },
+  "python": {
+    "venv_dir": ".venv",
+    "requirements_file": "requirements.txt"
+  }
+}

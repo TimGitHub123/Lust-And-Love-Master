@@ -1,0 +1,1551 @@
+/* ==========================================================================
+   Lust & Love Master — Apple Liquid Glass Design System (v5.9.0)
+   Scoped strictly to `body.design-liquid` so Legacy design stays untouched.
+   Supports Dark & Light themes, Desktop, Mobile Browser & iOS/Android PWA.
+   ========================================================================== */
+
+body.design-liquid {
+  --lg-spring: cubic-bezier(0.22, 1.16, 0.36, 1);
+  --lg-smooth: cubic-bezier(0.25, 0.9, 0.3, 1);
+
+  /* Dark Liquid Glass tokens */
+  --lg-canvas: #050811;
+  --lg-surface: rgba(20, 25, 40, 0.56);
+  --lg-sidebar-surface: rgba(28, 35, 58, 0.72);
+  --lg-sidebar-border: rgba(165, 180, 252, 0.22);
+  --lg-topbar-surface: rgba(16, 21, 36, 0.32);
+  --lg-composer-surface: rgba(30, 39, 64, 0.58);
+  --lg-composer-border: rgba(165, 180, 252, 0.30);
+  --lg-surface-strong: rgba(16, 20, 34, 0.74);
+  --lg-popover-bg: rgba(14, 18, 32, 0.86);
+  --lg-main-surface: rgba(7, 10, 19, 0.56);
+  --lg-surface-soft: rgba(255, 255, 255, 0.06);
+  --lg-surface-hover: rgba(255, 255, 255, 0.11);
+  --lg-border: rgba(255, 255, 255, 0.16);
+  --lg-border-strong: rgba(255, 255, 255, 0.26);
+  --lg-specular-top: rgba(255, 255, 255, 0.28);
+  --lg-specular-bottom: rgba(255, 255, 255, 0.05);
+  --lg-shadow: 0 14px 40px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.22);
+  --lg-shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.26);
+  --lg-blur: 16px;
+  --lg-sat: 160%;
+
+  --bg-main: transparent;
+  --bg-sidebar: transparent;
+  --bg-card: rgba(24, 30, 48, 0.54);
+  --bg-elevated: rgba(24, 30, 48, 0.68);
+  --bg-input: rgba(255, 255, 255, 0.07);
+  --bg-soft: rgba(255, 255, 255, 0.06);
+  --bg-hover: rgba(255, 255, 255, 0.11);
+  --border: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.26);
+  --text: #f4f7fc;
+  --text-secondary: #d4dce9;
+  --text-muted: #a6b2c9;
+  --text-dim: #a6b2c9;
+
+  background: var(--lg-canvas) !important;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Light Liquid Glass tokens (iOS 26 / visionOS frosted crystal) */
+body.design-liquid.light-theme {
+  --lg-canvas: #e9f0fa;
+  --lg-surface: rgba(255, 255, 255, 0.58);
+  --lg-sidebar-surface: rgba(224, 234, 250, 0.78);
+  --lg-sidebar-border: rgba(255, 255, 255, 0.88);
+  --lg-topbar-surface: rgba(255, 255, 255, 0.40);
+  --lg-composer-surface: rgba(255, 255, 255, 0.72);
+  --lg-composer-border: rgba(99, 102, 241, 0.24);
+  --lg-surface-strong: rgba(255, 255, 255, 0.78);
+  --lg-popover-bg: rgba(255, 255, 255, 0.88);
+  --lg-main-surface: rgba(255, 255, 255, 0.68);
+  --lg-surface-soft: rgba(255, 255, 255, 0.46);
+  --lg-surface-hover: rgba(255, 255, 255, 0.82);
+  --lg-border: rgba(255, 255, 255, 0.74);
+  --lg-border-strong: rgba(15, 23, 42, 0.16);
+  --lg-specular-top: rgba(255, 255, 255, 0.96);
+  --lg-specular-bottom: rgba(148, 163, 184, 0.18);
+  --lg-shadow: 0 14px 38px rgba(15, 23, 42, 0.11), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --lg-shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --lg-blur: 28px;
+  --lg-sat: 195%;
+
+  --bg-main: transparent;
+  --bg-sidebar: transparent;
+  --bg-card: rgba(255, 255, 255, 0.62);
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-input: rgba(255, 255, 255, 0.56);
+  --bg-soft: rgba(255, 255, 255, 0.46);
+  --bg-hover: rgba(255, 255, 255, 0.8);
+  --border: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text: #0b1120;
+  --text-secondary: #1e293b;
+  --text-muted: #384760;
+  --text-dim: #384760;
+
+  background: var(--lg-canvas) !important;
+}
+
+body.design-liquid input::placeholder,
+body.design-liquid textarea::placeholder {
+  color: rgba(196, 208, 230, 0.72);
+}
+body.design-liquid.light-theme input::placeholder,
+body.design-liquid.light-theme textarea::placeholder {
+  color: rgba(56, 71, 96, 0.74);
+}
+
+/* Ambient Refraction Backdrop (static GPU-friendly radial layers, no continuous full-screen blur repaint) */
+body.design-liquid::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 48% at 18% 18%, rgba(99, 102, 241, 0.28) 0%, rgba(99, 102, 241, 0.08) 42%, transparent 74%),
+    radial-gradient(48% 50% at 84% 22%, rgba(236, 72, 153, 0.18) 0%, rgba(236, 72, 153, 0.05) 44%, transparent 74%),
+    radial-gradient(54% 50% at 62% 86%, rgba(56, 189, 248, 0.2) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 76%),
+    radial-gradient(44% 44% at 14% 82%, rgba(16, 185, 129, 0.13) 0%, transparent 72%);
+}
+
+body.design-liquid.light-theme::before {
+  background:
+    radial-gradient(54% 50% at 16% 16%, rgba(129, 140, 248, 0.26) 0%, rgba(129, 140, 248, 0.07) 44%, transparent 74%),
+    radial-gradient(50% 48% at 86% 20%, rgba(244, 114, 182, 0.18) 0%, rgba(244, 114, 182, 0.05) 44%, transparent 74%),
+    radial-gradient(56% 52% at 58% 88%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.06) 46%, transparent 76%),
+    radial-gradient(46% 44% at 12% 84%, rgba(52, 211, 153, 0.15) 0%, transparent 72%);
+}
+
+body.design-liquid .app-shell,
+body.design-liquid .auth-screen {
+  position: relative;
+  z-index: 1;
+}
+
+body.design-liquid .app-shell {
+  background: transparent !important;
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ---------- Floating Glass Sidebar (::before avoids Backdrop Root so child popovers blur cleanly) ---------- */
+body.design-liquid .sidebar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--lg-sidebar-border) !important;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    var(--lg-shadow);
+  overflow: hidden;
+  transition: transform 0.34s var(--lg-spring), width 0.28s var(--lg-smooth), box-shadow 0.25s ease;
+}
+@media (min-width: 961px) {
+  body.design-liquid .sidebar {
+    position: relative;
+  }
+}
+body.design-liquid .sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--lg-sidebar-surface);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  pointer-events: none;
+}
+body.design-liquid .sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+body.design-liquid .sidebar > .user-popover {
+  position: absolute;
+  z-index: 50;
+}
+
+body.design-liquid .chat-item {
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition:
+    transform 0.22s var(--lg-spring),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+body.design-liquid .chat-item:hover {
+  background: var(--lg-surface-hover);
+  border-color: var(--lg-border);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 var(--lg-specular-top);
+}
+body.design-liquid .chat-item:active {
+  transform: scale(0.975);
+}
+body.design-liquid .chat-item.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(139, 92, 246, 0.2)) !important;
+  border-color: rgba(129, 140, 248, 0.45) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 16px rgba(99, 102, 241, 0.2);
+}
+body.design-liquid.light-theme .chat-item.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.14)) !important;
+  border-color: rgba(99, 102, 241, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 14px rgba(99, 102, 241, 0.12);
+}
+body.design-liquid .chat-item.is-story {
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.11), rgba(236, 72, 153, 0.06));
+  border-color: rgba(244, 114, 182, 0.2);
+}
+body.design-liquid .chat-item.is-story:hover {
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.18), rgba(236, 72, 153, 0.12));
+  border-color: rgba(244, 114, 182, 0.34);
+}
+body.design-liquid .chat-item.is-story.active {
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.28), rgba(236, 72, 153, 0.2)) !important;
+  border-color: rgba(244, 114, 182, 0.5) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 16px rgba(236, 72, 153, 0.2);
+}
+body.design-liquid.light-theme .chat-item.is-story {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.09), rgba(244, 114, 182, 0.06));
+  border-color: rgba(236, 72, 153, 0.2);
+}
+body.design-liquid.light-theme .chat-item.is-story:hover {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(244, 114, 182, 0.1));
+  border-color: rgba(236, 72, 153, 0.32);
+}
+body.design-liquid.light-theme .chat-item.is-story.active {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(244, 114, 182, 0.14)) !important;
+  border-color: rgba(236, 72, 153, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 14px rgba(236, 72, 153, 0.14);
+}
+
+/* ---------- Main Chat Area & Floating Glass Header ---------- */
+body.design-liquid .main-area {
+  position: relative;
+  background: transparent !important;
+  border: 1px solid var(--lg-border);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    var(--lg-shadow);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+body.design-liquid .main-area::before {
+  /* The floating controls already blur their own backgrounds. */
+  content: none;
+}
+body.design-liquid .main-area > .messages-container {
+  position: relative;
+  z-index: 1;
+}
+
+body.design-liquid .topbar {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 12;
+  background: var(--lg-topbar-surface) !important;
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    var(--lg-shadow-sm);
+  margin: 0;
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+body.design-liquid .messages-container {
+  background: transparent !important;
+  overflow-x: hidden;
+  height: 100%;
+  padding-top: 84px;
+  padding-bottom: var(--composer-overlay-h, 132px);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+body.design-liquid .story-status-bar {
+  background: var(--lg-popover-bg) !important;
+  backdrop-filter: blur(26px) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(195%) !important;
+  border: 1px solid var(--lg-border-strong) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    var(--lg-shadow-sm) !important;
+}
+
+/* ---------- Glass Message Bubbles with Spring Entrance ---------- */
+body.design-liquid .message {
+  animation: lgMsgSpringIn 0.34s var(--lg-spring);
+}
+@keyframes lgMsgSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+body.design-liquid .message.assistant .message-bubble {
+  background: rgba(20, 25, 42, 0.72) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 20px 20px 20px 6px;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    var(--lg-shadow-sm);
+}
+body.design-liquid.light-theme .message.assistant .message-bubble {
+  background: rgba(255, 255, 255, 0.78) !important;
+}
+
+body.design-liquid .message.user .message-bubble {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.48), rgba(124, 58, 237, 0.4)) !important;
+  border: 1px solid rgba(165, 180, 252, 0.36) !important;
+  border-radius: 20px 20px 6px 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 8px 24px rgba(79, 70, 229, 0.22);
+}
+
+body.design-liquid.light-theme .message.user .message-bubble {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.16)) !important;
+  border-color: rgba(99, 102, 241, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 20px rgba(99, 102, 241, 0.1);
+}
+
+/* ---------- Floating Glass Composer Island ---------- */
+body.design-liquid .composer-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  background: transparent !important;
+  border-top: none !important;
+  padding: 0 12px 10px !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+/* Плавное затемнение и полупрозрачность сообщений, уходящих под нижнюю область чата */
+body.design-liquid .composer-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: -22px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 8, 17, 0) 0%,
+    rgba(5, 8, 17, 0.48) 44%,
+    rgba(5, 8, 17, 0.82) 100%
+  );
+}
+body.design-liquid.light-theme .composer-wrap::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(233, 240, 250, 0) 0%,
+    rgba(233, 240, 250, 0.46) 44%,
+    rgba(233, 240, 250, 0.82) 100%
+  );
+}
+body.design-liquid .composer-wrap > * {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* ::before avoids Chromium Backdrop Root so .composer-models-menu & .composer-plus-menu blur cleanly */
+body.design-liquid .composer {
+  position: relative;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--lg-composer-border) !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    var(--lg-shadow) !important;
+  transition:
+    border-color 0.24s ease,
+    box-shadow 0.26s var(--lg-smooth),
+    transform 0.22s var(--lg-spring);
+}
+body.design-liquid .composer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--lg-composer-surface);
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  pointer-events: none;
+}
+body.design-liquid .composer > :not(.composer-slash-menu, .chat-gen-adv-popover) {
+  position: relative;
+  z-index: 1;
+}
+
+body.design-liquid .composer:focus-within {
+  border-color: rgba(129, 140, 248, 0.62) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 0 0 3px rgba(99, 102, 241, 0.18),
+    var(--lg-shadow) !important;
+}
+
+/* ---------- Right Story Panel as Floating Glass Drawer ---------- */
+body.design-liquid .story-panel {
+  background: var(--lg-sidebar-surface) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  border: 1px solid var(--lg-sidebar-border) !important;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    var(--lg-shadow);
+  overflow: hidden;
+  transition:
+    width 0.3s var(--lg-smooth),
+    opacity 0.22s ease,
+    transform 0.34s var(--lg-spring),
+    border-color 0.22s ease,
+    margin-left 0.3s var(--lg-smooth),
+    box-shadow 0.25s ease;
+}
+@media (min-width: 961px) {
+  body.design-liquid .story-panel:not(.open) {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    margin-left: -12px;
+    transform: translateX(14px);
+  }
+  body.design-liquid .story-panel.open {
+    border-color: var(--lg-sidebar-border) !important;
+    margin-left: 0;
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Buttons, Pills & Tactile Apple Spring Physics ---------- */
+body.design-liquid .btn-primary,
+body.design-liquid .btn-secondary,
+body.design-liquid .btn-send-icon,
+body.design-liquid .btn-stop,
+body.design-liquid .btn-continue,
+body.design-liquid .icon-btn,
+body.design-liquid .composer-plus-btn,
+body.design-liquid .composer-icon-toggle-btn,
+body.design-liquid .thinking-icon-btn,
+body.design-liquid .composer-models-btn,
+body.design-liquid .story-syntax-chip,
+body.design-liquid .msg-copy-btn,
+body.design-liquid .starter-card,
+body.design-liquid .theme-card,
+body.design-liquid .design-style-card {
+  transition:
+    transform 0.22s var(--lg-spring),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.24s ease,
+    opacity 0.18s ease !important;
+}
+
+body.design-liquid .btn-primary:active:not(:disabled),
+body.design-liquid .btn-secondary:active:not(:disabled),
+body.design-liquid .btn-send-icon:active:not(:disabled),
+body.design-liquid .btn-stop:active:not(:disabled),
+body.design-liquid .icon-btn:active:not(:disabled),
+body.design-liquid .composer-plus-btn:active:not(:disabled),
+body.design-liquid .composer-icon-toggle-btn:active:not(:disabled),
+body.design-liquid .composer-models-btn:active:not(:disabled),
+body.design-liquid .story-syntax-chip:active,
+body.design-liquid .starter-card:active {
+  transform: scale(0.95) !important;
+}
+
+body.design-liquid .btn-primary,
+body.design-liquid .btn-send-icon {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 6px 18px rgba(99, 102, 241, 0.36);
+}
+body.design-liquid .btn-send-icon {
+  border-radius: 999px !important;
+}
+body.design-liquid .composer-toolbar-right .btn-stop {
+  border-radius: 999px !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 14px rgba(248, 113, 113, 0.24);
+}
+
+body.design-liquid .btn-secondary,
+body.design-liquid .composer-models-btn,
+body.design-liquid .composer-plus-btn,
+body.design-liquid .composer-icon-toggle-btn,
+body.design-liquid .thinking-icon-btn,
+body.design-liquid .icon-btn {
+  background: var(--lg-surface-soft);
+  border-color: var(--lg-border);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--lg-specular-top);
+}
+body.design-liquid .btn-secondary:hover:not(:disabled),
+body.design-liquid .composer-models-btn:hover:not(:disabled),
+body.design-liquid .composer-plus-btn:hover:not(:disabled),
+body.design-liquid .composer-icon-toggle-btn:hover:not(:disabled),
+body.design-liquid .thinking-icon-btn:hover,
+body.design-liquid .icon-btn:hover:not(:disabled) {
+  background: var(--lg-surface-hover);
+  border-color: var(--lg-border-strong);
+  transform: translateY(-1px);
+}
+body.design-liquid .thinking-icon-btn:has(input:checked),
+body.design-liquid .composer-icon-toggle-btn.active,
+body.design-liquid .composer-icon-toggle-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+  border-color: rgba(165, 180, 252, 0.72) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 0 0 3px rgba(99, 102, 241, 0.22),
+    0 4px 14px rgba(99, 102, 241, 0.42) !important;
+}
+body.design-liquid .thinking-icon-btn:has(input:checked):hover,
+body.design-liquid .composer-icon-toggle-btn.active:hover:not(:disabled),
+body.design-liquid .composer-icon-toggle-btn[aria-pressed="true"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+  border-color: rgba(199, 210, 254, 0.85) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 0 3px rgba(99, 102, 241, 0.28),
+    0 6px 18px rgba(99, 102, 241, 0.5) !important;
+}
+
+/* ---------- Cards, Starter Grid, Queue & Progress Cards ---------- */
+body.design-liquid .starter-card,
+body.design-liquid .char-card,
+body.design-liquid .graph-card,
+body.design-liquid .ui-accordion-card,
+body.design-liquid .msg-queue-card,
+body.design-liquid .msg-img-progress-card,
+body.design-liquid .theme-card,
+body.design-liquid .design-style-card {
+  background: var(--lg-surface) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    var(--lg-shadow-sm);
+}
+body.design-liquid .msg-story-image-box:has(.msg-img-progress-card) {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+body.design-liquid .starter-card:hover,
+body.design-liquid .char-card:hover,
+body.design-liquid .theme-card:hover,
+body.design-liquid .design-style-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--lg-border-strong) !important;
+  background: var(--lg-surface-hover) !important;
+}
+
+/* ---------- Glass Modals, Popovers, Menus & Auth Card ---------- */
+body.design-liquid .modal-overlay {
+  background: rgba(4, 7, 16, 0.52) !important;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+body.design-liquid.light-theme .modal-overlay {
+  background: rgba(15, 23, 42, 0.24) !important;
+}
+
+body.design-liquid .modal,
+body.design-liquid .auth-card {
+  background: var(--lg-surface-strong) !important;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--lg-border-strong) !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    0 24px 64px rgba(0, 0, 0, 0.45) !important;
+}
+body.design-liquid .auth-card {
+  animation: lgModalSpringIn 0.34s var(--lg-spring);
+}
+body.design-liquid .modal-overlay .modal {
+  transition:
+    transform 0.34s var(--lg-spring),
+    opacity 0.22s ease-out;
+}
+body.design-liquid.light-theme .modal,
+body.design-liquid.light-theme .auth-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 24px 60px rgba(15, 23, 42, 0.16) !important;
+}
+
+@keyframes lgModalSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+body.design-liquid .composer-models-menu,
+body.design-liquid .composer-plus-menu,
+body.design-liquid .user-popover,
+body.design-liquid .models-status-popover,
+body.design-liquid .status-nearby-popover,
+body.design-liquid .story-send-menu,
+body.design-liquid .gs-context-menu,
+body.design-liquid .tour-card,
+body.design-liquid .transition-loader-card,
+body.design-liquid .app-toast {
+  background: var(--lg-popover-bg) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  border: 1px solid var(--lg-border-strong) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    0 20px 54px rgba(0, 0, 0, 0.45) !important;
+}
+body.design-liquid.light-theme .composer-models-menu,
+body.design-liquid.light-theme .composer-plus-menu,
+body.design-liquid.light-theme .user-popover,
+body.design-liquid.light-theme .models-status-popover,
+body.design-liquid.light-theme .status-nearby-popover,
+body.design-liquid.light-theme .story-send-menu,
+body.design-liquid.light-theme .gs-context-menu,
+body.design-liquid.light-theme .tour-card,
+body.design-liquid.light-theme .transition-loader-card,
+body.design-liquid.light-theme .app-toast {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 18px 46px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* ---------- Forms, Inputs, Steppers & Controls ---------- */
+body.design-liquid input[type="text"],
+body.design-liquid input[type="email"],
+body.design-liquid input[type="password"],
+body.design-liquid input[type="number"],
+body.design-liquid input[type="url"],
+body.design-liquid input[type="search"],
+body.design-liquid select,
+body.design-liquid .llama-select,
+body.design-liquid .ss-select,
+body.design-liquid .code-input,
+body.design-liquid .clock-custom-input,
+body.design-liquid .wizard-custom-input,
+body.design-liquid .modal textarea,
+body.design-liquid .story-panel textarea,
+body.design-liquid .composer-plus-menu textarea,
+body.design-liquid .composer-plus-menu input {
+  background: var(--lg-surface-soft) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 var(--lg-specular-bottom);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+body.design-liquid input[type="text"]:focus,
+body.design-liquid input[type="email"]:focus,
+body.design-liquid input[type="password"]:focus,
+body.design-liquid input[type="number"]:focus,
+body.design-liquid input[type="url"]:focus,
+body.design-liquid input[type="search"]:focus,
+body.design-liquid select:focus,
+body.design-liquid .llama-select:focus,
+body.design-liquid .ss-select:focus,
+body.design-liquid .code-input:focus,
+body.design-liquid .clock-custom-input:focus,
+body.design-liquid .wizard-custom-input:focus,
+body.design-liquid .modal textarea:focus,
+body.design-liquid .story-panel textarea:focus,
+body.design-liquid .composer-plus-menu textarea:focus,
+body.design-liquid .composer-plus-menu input:focus {
+  background: var(--lg-surface-hover) !important;
+  border-color: rgba(129, 140, 248, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+  outline: none;
+}
+
+/* ---------- Extended Glass Buttons, Pills & Action Controls ---------- */
+body.design-liquid .btn-new-chat,
+body.design-liquid .btn-new-story,
+body.design-liquid .btn-import-story,
+body.design-liquid .models-status-trigger,
+body.design-liquid .brand-changelog-btn,
+body.design-liquid .btn-small,
+body.design-liquid .btn-compact,
+body.design-liquid .btn-danger-outline,
+body.design-liquid .btn-file-label,
+body.design-liquid .btn-full-panel,
+body.design-liquid .btn-chip,
+body.design-liquid .clock-step-btn,
+body.design-liquid .drama-step-btn,
+body.design-liquid .composer-img-count-btn,
+body.design-liquid .password-toggle-btn,
+body.design-liquid .api-action-btn,
+body.design-liquid .api-mode-btn,
+body.design-liquid .gs-gen-btn,
+body.design-liquid .gs-save-btn,
+body.design-liquid .gs-zoom-reset-btn,
+body.design-liquid .ss-btn,
+body.design-liquid .ss-back-btn,
+body.design-liquid .ss-zoom-btn,
+body.design-liquid .graph-studio-trigger,
+body.design-liquid .story-lightbox-tool-btn,
+body.design-liquid .story-lightbox-close-btn,
+body.design-liquid .msg-act-btn,
+body.design-liquid .msg-story-image-icon-btn,
+body.design-liquid .msg-img-tile-dl,
+body.design-liquid .chat-item-btn,
+body.design-liquid .mobile-drawer-close-btn,
+body.design-liquid .popover-item,
+body.design-liquid .settings-nav-item {
+  transition:
+    transform 0.22s var(--lg-spring),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease,
+    color 0.18s ease !important;
+}
+body.design-liquid .btn-new-chat:active:not(:disabled),
+body.design-liquid .btn-new-story:active:not(:disabled),
+body.design-liquid .btn-import-story:active:not(:disabled),
+body.design-liquid .models-status-trigger:active,
+body.design-liquid .btn-small:active:not(:disabled),
+body.design-liquid .btn-compact:active:not(:disabled),
+body.design-liquid .btn-danger-outline:active:not(:disabled),
+body.design-liquid .btn-full-panel:active:not(:disabled),
+body.design-liquid .btn-chip:active,
+body.design-liquid .clock-step-btn:active,
+body.design-liquid .drama-step-btn:active,
+body.design-liquid .composer-img-count-btn:active,
+body.design-liquid .api-action-btn:active:not(:disabled),
+body.design-liquid .gs-gen-btn:active:not(:disabled),
+body.design-liquid .gs-save-btn:active:not(:disabled),
+body.design-liquid .ss-btn:active:not(:disabled),
+body.design-liquid .ss-back-btn:active,
+body.design-liquid .graph-studio-trigger:active,
+body.design-liquid .story-lightbox-tool-btn:active,
+body.design-liquid .story-lightbox-close-btn:active,
+body.design-liquid .msg-act-btn:active,
+body.design-liquid .popover-item:active {
+  transform: scale(0.96) !important;
+}
+
+body.design-liquid .btn-new-chat,
+body.design-liquid .btn-new-story,
+body.design-liquid .btn-import-story,
+body.design-liquid .models-status-trigger,
+body.design-liquid .btn-small,
+body.design-liquid .btn-file-label,
+body.design-liquid .btn-full-panel,
+body.design-liquid .btn-chip,
+body.design-liquid .clock-step-btn,
+body.design-liquid .composer-img-count-btn,
+body.design-liquid .api-action-btn,
+body.design-liquid .gs-gen-btn,
+body.design-liquid .gs-zoom-reset-btn,
+body.design-liquid .ss-btn,
+body.design-liquid .ss-back-btn,
+body.design-liquid .ss-zoom-btn,
+body.design-liquid .graph-studio-trigger,
+body.design-liquid .story-lightbox-tool-btn,
+body.design-liquid .story-lightbox-close-btn,
+body.design-liquid .msg-act-btn,
+body.design-liquid .msg-story-image-icon-btn,
+body.design-liquid .source-chip,
+body.design-liquid .clock-pill,
+body.design-liquid .composer-att-chip,
+body.design-liquid .composer-att-file-chip {
+  background: var(--lg-surface-soft);
+  border: 1px solid var(--lg-border);
+  border-radius: 13px;
+  box-shadow: inset 0 1px 0 var(--lg-specular-top);
+}
+body.design-liquid .btn-new-chat:hover,
+body.design-liquid .btn-new-story:hover,
+body.design-liquid .btn-import-story:hover,
+body.design-liquid .models-status-trigger:hover,
+body.design-liquid .btn-small:hover:not(:disabled),
+body.design-liquid .btn-file-label:hover,
+body.design-liquid .btn-full-panel:hover,
+body.design-liquid .btn-chip:hover,
+body.design-liquid .clock-step-btn:hover,
+body.design-liquid .composer-img-count-btn:hover,
+body.design-liquid .api-action-btn:hover:not(:disabled),
+body.design-liquid .gs-gen-btn:hover:not(:disabled),
+body.design-liquid .gs-zoom-reset-btn:hover,
+body.design-liquid .ss-btn:hover:not(:disabled),
+body.design-liquid .ss-back-btn:hover,
+body.design-liquid .ss-zoom-btn:hover,
+body.design-liquid .graph-studio-trigger:hover,
+body.design-liquid .story-lightbox-tool-btn:hover,
+body.design-liquid .story-lightbox-close-btn:hover,
+body.design-liquid .msg-act-btn:hover,
+body.design-liquid .msg-story-image-icon-btn:hover,
+body.design-liquid .source-chip:hover,
+body.design-liquid .clock-pill:hover {
+  background: var(--lg-surface-hover);
+  border-color: var(--lg-border-strong);
+  box-shadow: inset 0 1px 0 var(--lg-specular-top), var(--lg-shadow-sm);
+}
+body.design-liquid .btn-new-story {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.24), rgba(139, 92, 246, 0.24));
+  border-color: rgba(244, 114, 182, 0.42);
+}
+body.design-liquid .btn-new-story:hover {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.34), rgba(139, 92, 246, 0.34));
+  border-color: rgba(244, 114, 182, 0.62);
+}
+body.design-liquid.light-theme .btn-new-story {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.14), rgba(139, 92, 246, 0.14));
+  border-color: rgba(219, 39, 119, 0.3);
+}
+
+body.design-liquid .popover-item {
+  border-radius: 12px;
+}
+body.design-liquid .popover-item:hover {
+  background: var(--lg-surface-hover);
+}
+body.design-liquid .popover-divider,
+body.design-liquid .plus-menu-divider {
+  background: var(--lg-border);
+}
+
+/* ---------- Apple Liquid Glass Segmented Controls & Tabs ---------- */
+body.design-liquid .segmented-control,
+body.design-liquid .segmented-radio,
+body.design-liquid .auth-tabs,
+body.design-liquid .cm-tabs,
+body.design-liquid .story-tabs,
+body.design-liquid .import-tabs,
+body.design-liquid .legal-tabs,
+body.design-liquid .sc-tabs,
+body.design-liquid .api-mode-switcher {
+  background: var(--lg-surface-soft) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 15px !important;
+  padding: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+body.design-liquid .auth-tab,
+body.design-liquid .cm-tab,
+body.design-liquid .story-tab,
+body.design-liquid .legal-tab-btn,
+body.design-liquid .sc-tab,
+body.design-liquid .api-mode-btn,
+body.design-liquid .seg-option span {
+  border-radius: 11px !important;
+  transition: background 0.22s ease, color 0.18s ease, box-shadow 0.22s ease, transform 0.2s var(--lg-spring);
+}
+body.design-liquid .seg-option {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.design-liquid .seg-option span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+body.design-liquid .auth-tab.active,
+body.design-liquid .cm-tab.active,
+body.design-liquid .story-tab.active,
+body.design-liquid .legal-tab-btn.active,
+body.design-liquid .sc-tab.active,
+body.design-liquid .api-mode-btn.active,
+body.design-liquid .seg-option input:checked + span {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(139, 92, 246, 0.26)) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 3px 10px rgba(0, 0, 0, 0.22) !important;
+}
+body.design-liquid.light-theme .auth-tab.active,
+body.design-liquid.light-theme .cm-tab.active,
+body.design-liquid.light-theme .story-tab.active,
+body.design-liquid.light-theme .legal-tab-btn.active,
+body.design-liquid.light-theme .sc-tab.active,
+body.design-liquid.light-theme .api-mode-btn.active,
+body.design-liquid.light-theme .seg-option input:checked + span {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0f172a !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 8px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Шкала уровня драматичности (мастер создания истории) */
+body.design-liquid .wizard-drama-scale {
+  background: var(--lg-surface-soft) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 15px !important;
+  padding: 4px;
+  gap: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+body.design-liquid .drama-step-btn {
+  height: 36px;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  color: var(--text-secondary);
+}
+body.design-liquid .drama-step-btn:hover {
+  background: var(--lg-surface-hover) !important;
+  border-color: transparent !important;
+  color: var(--text) !important;
+}
+body.design-liquid .drama-step-btn.active,
+body.design-liquid .drama-step-btn.active:hover {
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.34), rgba(236, 72, 153, 0.24)) !important;
+  border-color: rgba(244, 114, 182, 0.58) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 3px 10px rgba(236, 72, 153, 0.26) !important;
+}
+body.design-liquid.light-theme .drama-step-btn.active,
+body.design-liquid.light-theme .drama-step-btn.active:hover {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(219, 39, 119, 0.45) !important;
+  color: #be185d !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 8px rgba(219, 39, 119, 0.16) !important;
+}
+
+/* ---------- Settings Hub, Modals Chrome & Inner Cards ---------- */
+body.design-liquid .modal-header,
+body.design-liquid .modal-footer,
+body.design-liquid .story-panel-header,
+body.design-liquid .gs-toolbar,
+body.design-liquid .gs-footer,
+body.design-liquid .ss-topbar,
+body.design-liquid .sc-header {
+  background: transparent !important;
+  border-color: var(--lg-border) !important;
+}
+body.design-liquid .settings-nav {
+  background: var(--lg-surface-soft) !important;
+  border-right: 1px solid var(--lg-border) !important;
+}
+body.design-liquid .settings-nav-item {
+  border-radius: 13px;
+  border: 1px solid transparent;
+}
+body.design-liquid .settings-nav-item:hover {
+  background: var(--lg-surface-hover);
+  border-color: var(--lg-border);
+}
+body.design-liquid .settings-nav-item.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.26), rgba(139, 92, 246, 0.2)) !important;
+  border-color: rgba(129, 140, 248, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(99, 102, 241, 0.18);
+}
+body.design-liquid.light-theme .settings-nav-item.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(56, 189, 248, 0.14)) !important;
+  border-color: rgba(99, 102, 241, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(99, 102, 241, 0.1);
+}
+
+body.design-liquid .account-section,
+body.design-liquid .model-accordion-card,
+body.design-liquid .llama-local-card,
+body.design-liquid .image-local-card,
+body.design-liquid .gemini-hybrid-card,
+body.design-liquid .gemini-usage-box,
+body.design-liquid .image-gen-section-box,
+body.design-liquid .image-gen-guard-box,
+body.design-liquid .field-switch-card,
+body.design-liquid .tab-info-box,
+body.design-liquid .thinking-box,
+body.design-liquid .story-setup-cta,
+body.design-liquid .story-validation-banner,
+body.design-liquid .wizard-step-block,
+body.design-liquid .wizard-char-item,
+body.design-liquid .wizard-chars-preview,
+body.design-liquid .wizard-source-work-block,
+body.design-liquid .import-dropzone,
+body.design-liquid .import-preview-card,
+body.design-liquid .tutorial-picker-card,
+body.design-liquid .legal-consent-points,
+body.design-liquid .auth-legal-consent,
+body.design-liquid .graph-subblock,
+body.design-liquid .graph-list-item,
+body.design-liquid .graph-dead-box,
+body.design-liquid .graph-group-accordion,
+body.design-liquid .composer-image-mode-bar {
+  background: var(--lg-surface-soft) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 var(--lg-specular-top);
+}
+body.design-liquid .auth-legal-check-label {
+  padding: 11px 12px;
+}
+body.design-liquid .auth-legal-consent .field-error {
+  margin: 0 12px 10px;
+}
+body.design-liquid .composer-attachments-bar {
+  background: var(--lg-composer-surface) !important;
+  backdrop-filter: blur(14px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+  border: 1px solid var(--lg-composer-border) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    var(--lg-shadow-sm) !important;
+}
+body.design-liquid .composer.composer-locked {
+  opacity: 1 !important;
+  filter: none !important;
+}
+body.design-liquid .composer-img-count-stepper,
+body.design-liquid .clock-day-stepper {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  gap: 5px;
+}
+body.design-liquid .composer-img-count-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px !important;
+  background: var(--lg-surface-soft);
+  border: 1px solid var(--lg-border);
+}
+body.design-liquid .composer-img-count-input {
+  width: 30px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  text-align: center;
+}
+body.design-liquid .composer-img-count-input:focus {
+  background: var(--lg-surface-soft) !important;
+  border-color: var(--lg-border-strong) !important;
+}
+body.design-liquid .wizard-step-block {
+  padding: 14px 16px;
+}
+body.design-liquid .account-section {
+  padding: 16px 18px;
+}
+body.design-liquid .story-setup-cta {
+  padding: 28px 26px;
+  margin: 0 auto;
+}
+body.design-liquid .tutorial-picker-card:hover,
+body.design-liquid .import-dropzone:hover,
+body.design-liquid .graph-list-item:hover {
+  background: var(--lg-surface-hover) !important;
+  border-color: var(--lg-border-strong) !important;
+  transform: translateY(-1px);
+  transition: transform 0.22s var(--lg-spring), background 0.2s ease, border-color 0.2s ease;
+}
+
+body.design-liquid .story-status-pill,
+body.design-liquid .empty-badge,
+body.design-liquid .story-badge,
+body.design-liquid .llama-pill,
+body.design-liquid .graph-stats-badge {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 var(--lg-specular-top);
+}
+
+/* ---------- Story Image Lightbox & Studios ---------- */
+body.design-liquid .story-image-lightbox {
+  background: rgba(4, 7, 16, 0.78) !important;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+body.design-liquid .story-lightbox-toolbar,
+body.design-liquid .ss-zoom-bar {
+  background: var(--lg-popover-bg) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid var(--lg-border-strong) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 var(--lg-specular-top), var(--lg-shadow) !important;
+}
+body.design-liquid .modal-graph-studio,
+body.design-liquid .modal-gs-generator,
+body.design-liquid .sc-dialog {
+  background: var(--lg-popover-bg) !important;
+  backdrop-filter: blur(34px) saturate(205%);
+  -webkit-backdrop-filter: blur(34px) saturate(205%);
+}
+
+/* ---------- Mobile & PWA Strict No-Overflow Adaptivity ---------- */
+@media (max-width: 960px) {
+  body.design-liquid {
+    --lg-blur: 18px;
+    --lg-sat: 175%;
+  }
+
+  body.design-liquid .app-shell {
+    padding: 0;
+    gap: 0;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  body.design-liquid .sidebar {
+    border-radius: 0 24px 24px 0;
+    border-left: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    max-width: min(86vw, 320px);
+  }
+
+  body.design-liquid .story-panel {
+    border-radius: 24px 0 0 24px;
+    border-right: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    max-width: min(92vw, 380px);
+  }
+
+  body.design-liquid .main-area {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    width: 100%;
+    max-width: 100vw;
+  }
+  body.design-liquid .topbar {
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    border-radius: 0 0 20px 20px;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  body.design-liquid .messages-container {
+    padding-top: 70px;
+  }
+
+  body.design-liquid .story-status-bar,
+  body.design-liquid .story-status-bar[data-dock="left"],
+  body.design-liquid .story-status-bar[data-dock="right"],
+  body.design-liquid .story-status-bar[data-dock="top"] {
+    position: absolute !important;
+    top: 64px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    z-index: 11 !important;
+  }
+
+  body.design-liquid .main-area:has(.story-status-bar:not(.hidden)) .messages-container {
+    padding-top: 112px;
+  }
+
+  body.design-liquid .composer-wrap {
+    padding: 0 8px calc(8px + var(--safe-bottom, 0px)) !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  html.kb-open body.design-liquid .composer-wrap {
+    padding: 0 8px 6px !important;
+  }
+
+  body.design-liquid .composer {
+    border-radius: 20px !important;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  body.design-liquid .modal {
+    border-radius: 22px !important;
+    max-width: calc(100vw - 16px) !important;
+    box-sizing: border-box;
+  }
+
+  body.design-liquid .composer-models-menu {
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.design-liquid::before,
+  body.design-liquid .message,
+  body.design-liquid .modal,
+  body.design-liquid .auth-card {
+    animation: none !important;
+  }
+}
+
+/* ---------- Liquid Glass: Image & Video Generation (v5.17.0) ---------- */
+body.design-liquid .chat-video-params-bar {
+  background: rgba(118, 102, 255, 0.14);
+  border-color: rgba(190, 175, 255, 0.28);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+body.design-liquid.light-theme .chat-video-params-bar {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.24);
+}
+body.design-liquid .composer-image-mode-bar {
+  background: linear-gradient(135deg, rgba(56, 130, 246, 0.16), rgba(99, 102, 241, 0.14));
+  border-color: rgba(125, 180, 255, 0.34);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+body.design-liquid.light-theme .composer-image-mode-bar {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.11), rgba(99, 102, 241, 0.09));
+  border-color: rgba(59, 130, 246, 0.3);
+}
+body.design-liquid .story-video-wrap {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+body.design-liquid .story-syntax-chip {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 58%, rgba(255, 255, 255, 0.09)) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+body.design-liquid .story-syntax-chip.chip-action {
+  background:
+    linear-gradient(155deg, rgba(129, 140, 248, 0.28), rgba(79, 70, 229, 0.12) 60%, rgba(165, 180, 252, 0.18)) !important;
+  border-color: rgba(165, 180, 252, 0.42) !important;
+}
+body.design-liquid .story-syntax-chip.chip-speech {
+  background:
+    linear-gradient(155deg, rgba(52, 211, 153, 0.26), rgba(5, 150, 105, 0.11) 60%, rgba(110, 231, 183, 0.17)) !important;
+  border-color: rgba(110, 231, 183, 0.4) !important;
+}
+body.design-liquid .story-syntax-chip.chip-director {
+  background:
+    linear-gradient(155deg, rgba(244, 114, 182, 0.27), rgba(190, 24, 93, 0.11) 60%, rgba(249, 168, 212, 0.18)) !important;
+  border-color: rgba(249, 168, 212, 0.42) !important;
+}
+body.design-liquid.light-theme .story-syntax-chip {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(226, 232, 240, 0.38) 60%, rgba(255, 255, 255, 0.68)) !important;
+  border-color: rgba(100, 116, 139, 0.25) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 3px 10px rgba(15, 23, 42, 0.07);
+}
+body.design-liquid.light-theme .story-syntax-chip.chip-action {
+  background:
+    linear-gradient(155deg, rgba(129, 140, 248, 0.28), rgba(224, 231, 255, 0.54)) !important;
+}
+body.design-liquid.light-theme .story-syntax-chip.chip-speech {
+  background:
+    linear-gradient(155deg, rgba(52, 211, 153, 0.26), rgba(209, 250, 229, 0.56)) !important;
+}
+body.design-liquid.light-theme .story-syntax-chip.chip-director {
+  background:
+    linear-gradient(155deg, rgba(244, 114, 182, 0.25), rgba(252, 231, 243, 0.58)) !important;
+}
+
+/* ---------- Liquid Glass: Drag & Drop, Compact Plus Menu & Slash Commands (v5.16.0) ---------- */
+body.design-liquid .plus-search-flyout,
+body.design-liquid .composer-slash-menu,
+body.design-liquid .chat-gen-adv-popover {
+  background: var(--lg-popover-bg) !important;
+  backdrop-filter: blur(36px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
+  border: 1px solid var(--lg-border-strong) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    0 20px 54px rgba(0, 0, 0, 0.45) !important;
+}
+body.design-liquid.light-theme .plus-search-flyout,
+body.design-liquid.light-theme .composer-slash-menu,
+body.design-liquid.light-theme .chat-gen-adv-popover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 18px 46px rgba(15, 23, 42, 0.14) !important;
+}
+body.design-liquid .plus-search-flyout.flyout-inline {
+  background: var(--lg-surface-soft) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+body.design-liquid .chat-drop-overlay .chat-drop-card {
+  background: var(--lg-popover-bg) !important;
+  backdrop-filter: blur(32px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+  border: 2px dashed rgba(129, 140, 248, 0.72) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    0 24px 64px rgba(0, 0, 0, 0.45) !important;
+}
+body.design-liquid.light-theme .chat-drop-overlay .chat-drop-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 22px 54px rgba(15, 23, 42, 0.16) !important;
+}
+body.design-liquid .llama-gen-params-box {
+  background: var(--lg-surface-soft) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 14px;
+}
+body.design-liquid .plus-menu-item:hover:not(:disabled),
+body.design-liquid .plus-search-option:hover {
+  background: var(--lg-surface-hover);
+}
+body.design-liquid .composer-slash-item:hover,
+body.design-liquid .composer-slash-item.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(139, 92, 246, 0.16));
+  border-color: rgba(129, 140, 248, 0.45);
+}
+body.design-liquid.light-theme .composer-slash-item:hover,
+body.design-liquid.light-theme .composer-slash-item.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(56, 189, 248, 0.12));
+  border-color: rgba(99, 102, 241, 0.32);
+}
+
+/* Liquid Glass: мобильный pull-to-refresh и тактильный отклик .topbar */
+body.design-liquid .mobile-ptr-indicator {
+  background: var(--lg-popover-bg) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid var(--lg-border-strong) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    0 14px 36px rgba(0, 0, 0, 0.42) !important;
+}
+body.design-liquid.light-theme .mobile-ptr-indicator {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 12px 30px rgba(15, 23, 42, 0.14) !important;
+}
+body.design-liquid .mobile-ptr-indicator.is-ready,
+body.design-liquid .mobile-ptr-indicator.is-refreshing {
+  border-color: rgba(129, 140, 248, 0.65) !important;
+}
+@media (max-width: 960px), (pointer: coarse) {
+  body.design-liquid .topbar.is-ptr-pressed {
+    box-shadow:
+      inset 0 1px 0 var(--lg-specular-top),
+      0 8px 24px rgba(0, 0, 0, 0.28),
+      0 0 0 1px rgba(129, 140, 248, 0.26) !important;
+  }
+  body.design-liquid .topbar.is-ptr-pulling {
+    border-radius: 20px !important;
+    box-shadow:
+      inset 0 1px 0 var(--lg-specular-top),
+      0 14px 34px rgba(0, 0, 0, 0.34) !important;
+  }
+}
+
+/* Liquid Glass: v5.17.17 десктопная обрезанная верхняя панель, рекомендации и оптимизация */
+@media (min-width: 961px) {
+  /* Fade the scrolling text behind the header without tinting the canvas. */
+  body.design-liquid .messages-container {
+    -webkit-mask-image: linear-gradient(transparent 8px, #000 82px);
+    mask-image: linear-gradient(transparent 8px, #000 82px);
+  }
+  body.design-liquid .topbar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    gap: 10px !important;
+  }
+  body.design-liquid .topbar-center-pill {
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 18px;
+    background: var(--lg-topbar-surface) !important;
+    backdrop-filter: blur(14px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+    border: 1px solid var(--lg-border) !important;
+    box-shadow:
+      inset 0 1px 0 var(--lg-specular-top),
+      inset 0 -1px 0 var(--lg-specular-bottom),
+      var(--lg-shadow-sm) !important;
+  }
+  body.design-liquid .topbar-side-left .icon-btn,
+  body.design-liquid .topbar-actions .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 16px !important;
+    background: var(--lg-topbar-surface) !important;
+    backdrop-filter: blur(14px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+    border: 1px solid var(--lg-border) !important;
+    box-shadow:
+      inset 0 1px 0 var(--lg-specular-top),
+      var(--lg-shadow-sm) !important;
+  }
+}
+body.design-liquid .composer-suggestion-chip,
+body.design-liquid .composer-suggestions-close {
+  background: var(--lg-topbar-surface) !important;
+  backdrop-filter: blur(16px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(170%) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: inset 0 1px 0 var(--lg-specular-top), 0 8px 22px rgba(0, 0, 0, 0.24) !important;
+}
+body.design-liquid.light-theme .composer-suggestion-chip,
+body.design-liquid.light-theme .composer-suggestions-close {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 20px rgba(15, 23, 42, 0.08) !important;
+}
+body.design-liquid .composer-suggestion-chip:hover {
+  border-color: rgba(129, 140, 248, 0.55) !important;
+  background: rgba(99, 102, 241, 0.18) !important;
+}
+body.design-liquid .thinking-icon-btn.is-disabled,
+body.design-liquid .thinking-icon-btn:has(input:disabled) {
+  background: rgba(148, 163, 184, 0.08) !important;
+  border: 1px dashed rgba(148, 163, 184, 0.36) !important;
+  box-shadow: none !important;
+}
+
+/* Liquid Glass: v5.17.18 мягкая подсветка типа действия в чате истории */
+body.design-liquid .msg-type-badge {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+body.design-liquid .msg-type-badge.type-action,
+body.design-liquid .story-type-pill:has(input:checked) {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(139, 92, 246, 0.11)) !important;
+  border-color: rgba(129, 140, 248, 0.34) !important;
+}
+body.design-liquid .msg-type-badge.type-speech,
+body.design-liquid .story-type-pill:has(input[value="speech"]:checked) {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(52, 211, 153, 0.10)) !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+}
+body.design-liquid .msg-type-badge.type-director,
+body.design-liquid .story-type-pill:has(input[value="director"]:checked) {
+  background: linear-gradient(135deg, rgba(224, 108, 143, 0.16), rgba(244, 114, 182, 0.11)) !important;
+  border-color: rgba(244, 114, 182, 0.34) !important;
+}
+body.design-liquid.light-theme .msg-type-badge.type-action,
+body.design-liquid.light-theme .story-type-pill:has(input:checked) {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.11), rgba(56, 189, 248, 0.08)) !important;
+  border-color: rgba(99, 102, 241, 0.28) !important;
+}
+body.design-liquid.light-theme .msg-type-badge.type-speech,
+body.design-liquid.light-theme .story-type-pill:has(input[value="speech"]:checked) {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(52, 211, 153, 0.08)) !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+body.design-liquid.light-theme .msg-type-badge.type-director,
+body.design-liquid.light-theme .story-type-pill:has(input[value="director"]:checked) {
+  background: linear-gradient(135deg, rgba(224, 108, 143, 0.11), rgba(244, 114, 182, 0.08)) !important;
+  border-color: rgba(224, 108, 143, 0.28) !important;
+}
+
+/* Liquid Glass: мобильный индикатор обновления */
+body.design-liquid .mobile-ptr-neck {
+  fill: var(--lg-topbar-surface);
+}
+body.design-liquid .mobile-ptr-bubble {
+  background: var(--lg-popover-bg) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid var(--lg-border-strong) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-specular-top),
+    inset 0 -1px 0 var(--lg-specular-bottom),
+    0 12px 32px rgba(0, 0, 0, 0.42) !important;
+}
+body.design-liquid.light-theme .mobile-ptr-bubble {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 26px rgba(15, 23, 42, 0.14) !important;
+}
+body.design-liquid .mobile-ptr-drop.is-ready .mobile-ptr-bubble,
+body.design-liquid .mobile-ptr-drop.is-refreshing .mobile-ptr-bubble {
+  border-color: rgba(129, 140, 248, 0.68) !important;
+}

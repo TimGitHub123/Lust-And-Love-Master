@@ -1,0 +1,23 @@
+{
+  "_comment": "Переименуйте в server_api_keys.json и укажите серверные ключи. Файл НЕ отправляется в браузер и НЕ попадает в БД. Приоритет: переменные окружения (SERVER_<SVC>_API_KEY / <SVC>_API_KEY) > data/server_api_keys.json > data/gemini_api_key.secret (только для gemini).",
+  "gemini": {
+    "api_key": "AIzaSy_YOUR_SERVER_GEMINI_KEY_HERE",
+    "proxy": ""
+  },
+  "groq": {
+    "api_key": "gsk_YOUR_GROQ_KEY_HERE",
+    "proxy": ""
+  },
+  "mistral": {
+    "api_key": "YOUR_MISTRAL_KEY_HERE",
+    "proxy": ""
+  },
+  "openrouter": {
+    "api_key": "sk-or-v1-YOUR_OPENROUTER_KEY_HERE",
+    "proxy": ""
+  },
+  "nvidia": {
+    "api_key": "nvapi-YOUR_NVIDIA_NIM_KEY_HERE",
+    "proxy": ""
+  }
+}
