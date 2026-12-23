@@ -1,8 +1,12 @@
-# Локальные веса моделей, llama-server и ComfyUI — не версионируются
-models/
-llama-server/
+# В рабочие каталоги после клонирования попадают только пустые .gitkeep.
+**/models/*
+**/llama-server/*
+**/tools/*
+!/models/.gitkeep
+!/llama-server/.gitkeep
+!/tools/.gitkeep
+# Установщик клонирует ComfyUI в отдельный каталог.
 comfyui/
-tools/
 *.gguf
 *.bin
 *.safetensors
@@ -25,8 +29,12 @@ node_modules/
 !.env.example
 .encryption_key
 server_api_keys.json
-data/*
-!data/server_api_keys.example.json
+/data/**
+!/data/server_api_keys.example.json
+!/data/story_images/
+!/data/story_images/.gitkeep
+!/data/story_videos/
+!/data/story_videos/.gitkeep
 *.db
 *.db-shm
 *.db-wal
